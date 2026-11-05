@@ -1,0 +1,31 @@
+node_modules/
+.expo/
+dist/
+web-build/
+coverage/
+
+# Local environment and signing credentials
+.env*
+!.env.example
+credentials.json
+*.jks
+*.keystore
+*.p8
+*.p12
+*.key
+
+# Generated native projects and build artifacts
+/android/
+/ios/
+*.apk
+*.aab
+
+# Generated Expo connection QR codes
+expo-*-qr.png
+
+# Logs and OS files
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+.DS_Store
+Thumbs.db

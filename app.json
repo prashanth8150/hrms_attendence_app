@@ -1,0 +1,62 @@
+{
+  "expo": {
+    "name": "AnametaIOT Attendance",
+    "slug": "anametaiot-attendance",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.anametaiot.attendance",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "Used to check whether you're clocking in/out near your office, so your attendance can be recorded accurately."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#0b1f4d"
+      },
+      "package": "com.anametaiot.attendance",
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION"
+      ],
+      "versionCode": 1
+    },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Used to check whether you're clocking in/out near your office, so your attendance can be recorded accurately."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/icon.png",
+          "color": "#e05e00"
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Used to take the selfie your company requires when you clock in or out."
+        }
+      ],
+      "expo-secure-store",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#0b1f4d"
+        }
+      ],
+      "expo-sharing",
+      "expo-status-bar",
+      "expo-splash-screen"
+    ]
+  }
+}
