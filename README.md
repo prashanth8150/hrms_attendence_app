@@ -150,8 +150,16 @@ src/
 
 ## Required backend setup for this version
 
+
+
+
+
+
+
+
 This build uses the mobile-app backend additions — see the migration and env
-vars below. The app will not log in or get useful pushes until these are applied:
+vars below. The app will not log in or get useful pushes until these are a
+pplied:
 
 1. **Run `migration_attendance_complete.sql`** (safe, re-runnable, covers the whole attendance flow, including Super Admin and office-only) —
    adds the regularization, holiday, push, geofence and selfie tables/columns. It does not touch existing data.
