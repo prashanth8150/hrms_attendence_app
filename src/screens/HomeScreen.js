@@ -133,19 +133,8 @@ export default function HomeScreen({ navigation }) {
       }
       const location = verifiedLocation || await getCurrentLocation();
       if (!location) {
-        setError("Location is required to clock in or out. Enable location permission and try again from an office.");
+        setError("Location is required to clock in or out. Enable location permission and try again.");
         return;
-      }
-      if (!verifiedLocation) {
-        const { data: geofence } = await client.post("/attendance/location-check", location);
-        if (!geofence.office_configured) {
-          setError("Clocking in or out is unavailable until a Super Admin configures an active office location.");
-          return;
-        }
-        if (!geofence.within_office) {
-          setError("You are outside the office geofence. Move within an active office radius to clock in or out.");
-          return;
-        }
       }
       await postPunch(kind, { location, selfie, reason, workLocationId });
       await load();
@@ -252,7 +241,7 @@ export default function HomeScreen({ navigation }) {
       ) : (
         <Card style={{ marginTop: 18 }}>
           <CardTitle>Today</CardTitle>
-          <Banner variant="info" testID="office-geofence-banner">Clock in and out only from within an active office radius. Location permission is required.</Banner>
+          <Banner variant="info" testID="office-geofence-banner">Clock in or out from any location. Your location is recorded with each punch.</Banner>
           {error ? <Banner variant="error">{error}</Banner> : null}
           {selfieRequired ? (
             <Banner variant="info">A selfie is required. Tapping the button below opens the front camera first.</Banner>

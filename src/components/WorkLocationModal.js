@@ -26,7 +26,6 @@ export default function WorkLocationModal({ visible, isReentry, onCancel, onCont
   const [choices, setChoices] = useState([]);
   const [selectedId, setSelectedId] = useState(null);
   const [location, setLocation] = useState(null);
-  const [withinOffice, setWithinOffice] = useState(null);
   const [reason, setReason] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -42,24 +41,14 @@ export default function WorkLocationModal({ visible, isReentry, onCancel, onCont
       setChoices([]);
       setSelectedId(null);
       setLocation(null);
-      setWithinOffice(null);
       setReason("");
       try {
         const currentLocation = await getCurrentLocation();
         if (!currentLocation) {
           throw new Error("Could not get your location. Allow location access and try again.");
         }
-
-        const { data: geofence } = await client.post("/attendance/location-check", currentLocation);
         if (!active) return;
         setLocation(currentLocation);
-        setWithinOffice(geofence.office_configured ? geofence.within_office : null);
-        if (!geofence.office_configured) {
-          throw new Error("No active office location is configured. Please contact your administrator.");
-        }
-        if (!geofence.within_office) {
-          throw new Error("You are outside the office radius. Move inside an active office geofence to continue.");
-        }
 
         const { data } = await client.get("/attendance/work-locations");
         const availableChoices = getLocationChoices(Array.isArray(data) ? data : []);
@@ -87,24 +76,18 @@ export default function WorkLocationModal({ visible, isReentry, onCancel, onCont
       <View style={styles.overlay}>
         <View style={styles.dialog}>
           <Text style={styles.title}>{isReentry ? "Check in again" : "Clock in"}</Text>
-          <Text style={styles.subtitle}>We’ll check your location before showing the clock-in options.</Text>
+          <Text style={styles.subtitle}>Your location is recorded with the punch. You can clock in from anywhere.</Text>
 
           {loading ? (
             <View style={styles.loadingRow}>
               <ActivityIndicator color={colors.orange} />
-              <Text style={styles.loadingText}>Getting and verifying your location...</Text>
+              <Text style={styles.loadingText}>Getting your location...</Text>
             </View>
           ) : null}
 
           {location ? (
-            <View style={[styles.locationCard, withinOffice !== true && styles.locationCardError]}>
-              <Text style={[styles.locationStatus, withinOffice === false && styles.locationStatusError]}>
-                {withinOffice === true
-                  ? "Your location was fetched. You are in the office."
-                  : withinOffice === false
-                    ? "Your location is outside the office."
-                    : "Your location was fetched, but an office could not be verified."}
-              </Text>
+            <View style={styles.locationCard}>
+              <Text style={styles.locationStatus}>GPS location recorded for this punch.</Text>
               <Text style={styles.locationDetails}>
                 Your location is: {location.latitude.toFixed(5)}, {location.longitude.toFixed(5)}
                 {Number.isFinite(location.accuracy) ? ` (accuracy ±${Math.round(location.accuracy)}m)` : ""}
@@ -180,9 +163,7 @@ const styles = StyleSheet.create({
   loadingRow: { flexDirection: "row", alignItems: "center", paddingVertical: 18 },
   loadingText: { color: colors.textMuted, fontSize: 14, marginLeft: 10 },
   locationCard: { backgroundColor: colors.greenBg, borderRadius: 8, padding: 12, marginBottom: 12 },
-  locationCardError: { backgroundColor: colors.dangerBg },
   locationStatus: { color: colors.green, fontSize: 13, lineHeight: 19 },
-  locationStatusError: { color: colors.danger, fontWeight: "700" },
   locationDetails: { color: colors.green, fontSize: 13, lineHeight: 19, marginTop: 3 },
   mapLink: { textDecorationLine: "underline", fontWeight: "700" },
   sectionLabel: { color: colors.textMuted, fontSize: 12, fontWeight: "700", marginBottom: 7, marginTop: 2 },
