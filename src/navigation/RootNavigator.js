@@ -13,6 +13,7 @@ import ApprovalsScreen from "../screens/ApprovalsScreen";
 import HolidaysScreen from "../screens/HolidaysScreen";
 import ProfileScreen from "../screens/ProfileScreen";
 import OfficeLocationsScreen from "../screens/OfficeLocationsScreen";
+import NotificationSettingsScreen from "../screens/NotificationSettingsScreen";
 import PersonDetailScreen from "../screens/PersonDetailScreen";
 import ReentriesScreen from "../screens/ReentriesScreen";
 import { TEAM_VIEW_ROLES, APPROVER_ROLES } from "../config/roles";
@@ -33,6 +34,7 @@ function ProfileStackScreen() {
     <ProfileStack.Navigator screenOptions={{ headerStyle: { backgroundColor: colors.navy }, headerTintColor: colors.white, headerTitleStyle: { fontWeight: "700" } }}>
       <ProfileStack.Screen name="ProfileMain" component={ProfileScreen} options={{ title: "My Profile" }} />
       <ProfileStack.Screen name="OfficeLocations" component={OfficeLocationsScreen} options={{ title: "Office Locations" }} />
+      <ProfileStack.Screen name="NotificationSettings" component={NotificationSettingsScreen} options={{ title: "Notification Settings" }} />
     </ProfileStack.Navigator>
   );
 }

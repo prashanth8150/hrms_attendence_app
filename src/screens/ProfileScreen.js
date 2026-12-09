@@ -5,13 +5,14 @@ import client from "../api/client";
 import { useAuth } from "../context/AuthContext";
 import { Card, CardTitle } from "../components/Card";
 import Button from "../components/Button";
-import { ROLE_LABELS, APPROVER_ROLES, OFFICE_ADMIN_ROLES } from "../config/roles";
+import { ROLE_LABELS, APPROVER_ROLES, OFFICE_ADMIN_ROLES, ROLES } from "../config/roles";
 import { colors } from "../config/theme";
 
 export default function ProfileScreen({ navigation }) {
   const { user, roleLabel, logout } = useAuth();
   const canManageOffices = APPROVER_ROLES.includes(user?.role); // policy switch + can open the office list
   const isSuperAdmin = OFFICE_ADMIN_ROLES.includes(user?.role);
+  const canManageNotifications = [ROLES.MANAGER, ROLES.SUPER_ADMIN].includes(user?.role);
   const [selfieRequired, setSelfieRequired] = useState(false);
   const [policyBusy, setPolicyBusy] = useState(false);
   const [currentPassword, setCurrentPassword] = useState("");
@@ -143,6 +144,9 @@ export default function ProfileScreen({ navigation }) {
       )}
       {canManageOffices && (
         <Button title={isSuperAdmin ? "Manage Office Locations" : "View Office Locations"} variant="outline" onPress={() => navigation.navigate("OfficeLocations")} style={{ marginBottom: 12 }} />
+      )}
+      {canManageNotifications && (
+        <Button title="Notification Settings" variant="outline" onPress={() => navigation.navigate("NotificationSettings")} style={{ marginBottom: 12 }} />
       )}
       <Button title="Log Out" variant="danger" onPress={confirmLogout} />
     </ScrollView>
