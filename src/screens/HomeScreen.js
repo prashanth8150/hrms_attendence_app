@@ -17,6 +17,7 @@ import Button from "../components/Button";
 import StatusBadge from "../components/StatusBadge";
 import Banner from "../components/Banner";
 import WorkLocationModal from "../components/WorkLocationModal";
+import AnnouncementCard from "../components/AnnouncementCard";
 import { getCurrentLocation } from "../utils/location";
 import { captureSelfie } from "../utils/selfie";
 import { postPunch } from "../utils/punch";
@@ -192,29 +193,17 @@ export default function HomeScreen({ navigation }) {
     <Card style={styles.announcements}>
       <CardTitle subtitle="Company updates and notices">Announcements</CardTitle>
       {announcementsError ? <Banner variant="error">{announcementsError}</Banner> : null}
-      <ScrollView style={styles.announcementList} nestedScrollEnabled>
+      <View>
         {announcementsLoading && announcements.length === 0 ? (
           <Text style={styles.announcementEmpty}>Loading announcements...</Text>
         ) : announcements.length > 0 ? (
           announcements.slice(0, 5).map((announcement) => {
-            const createdAt = new Date(announcement.created_at);
-            const dateLabel = Number.isNaN(createdAt.getTime())
-              ? ""
-              : createdAt.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
-            const meta = [announcement.author_name, dateLabel].filter(Boolean).join(" · ");
-
-            return (
-              <View key={announcement.id} style={styles.announcement}>
-                <Text style={styles.announcementTitle}>{announcement.title}</Text>
-                <Text style={styles.announcementBody}>{announcement.body}</Text>
-                {meta ? <Text style={styles.announcementMeta}>{meta}</Text> : null}
-              </View>
-            );
+            return <AnnouncementCard key={`${announcement.kind}-${announcement.id}`} announcement={announcement} />;
           })
         ) : !announcementsLoading && !announcementsError ? (
           <Text style={styles.announcementEmpty}>No announcements right now.</Text>
         ) : null}
-      </ScrollView>
+      </View>
       {announcementsError ? (
         <Button title="Retry" variant="outline" onPress={loadAnnouncements} style={{ marginTop: 8 }} />
       ) : null}
@@ -458,10 +447,5 @@ const styles = StyleSheet.create({
   sessionTime: { fontSize: 14, fontWeight: "600", color: colors.text },
   sessionReason: { fontSize: 12.5, color: colors.orangeDark, marginTop: 2, fontStyle: "italic" },
   announcements: { marginTop: 4 },
-  announcementList: { maxHeight: 220 },
-  announcement: { borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 12, marginTop: 12 },
-  announcementTitle: { color: colors.text, fontSize: 14, fontWeight: "700" },
-  announcementBody: { color: colors.text, fontSize: 13.5, lineHeight: 19, marginTop: 5 },
-  announcementMeta: { color: colors.textMuted, fontSize: 11.5, marginTop: 7 },
   announcementEmpty: { color: colors.textMuted, fontSize: 13 },
 });
